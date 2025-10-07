@@ -1,0 +1,6 @@
+{
+  "prompt": "Tl;Dr\n{text}\n",
+  "version": "1.0",
+  "created_date": "2025-10-03",
+  "description": "Prompt simple, sin muchas instrucciones, de acuerdo al paper Applicability of Large Language Models and Generative Models for Legal Case Judgement Summarization"
+}
