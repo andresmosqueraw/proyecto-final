@@ -12,6 +12,7 @@ dependencies = [
     "langgraph>=0.6.10",
     "matplotlib>=3.10.7",
     "nltk>=3.9.2",
+    "pandas>=2.3.3",
     "python-dotenv>=1.1.1",
     "rouge-score>=0.1.2",
 ]
