@@ -15,6 +15,7 @@ dependencies = [
     "pandas>=2.3.3",
     "python-dotenv>=1.1.1",
     "rouge-score>=0.1.2",
+    "seaborn>=0.13.2",
 ]
 
 [dependency-groups]
