@@ -1,0 +1,41 @@
+{
+  "total_summaries": 5,
+  "successful_analyses": 5,
+  "common_sections": {
+    "Case Information": 5,
+    "Procedural History": 5,
+    "Facts": 5,
+    "Legal Issues": 5,
+    "Arguments": 5,
+    "Decision/Outcome": 5,
+    "Reasoning": 4,
+    "Orders/Relief": 4,
+    "Citations": 4
+  },
+  "common_patterns": {
+    "legal_terminology": {
+      "allegations": 3,
+      "stay": 1,
+      "demolitions": 1,
+      "resettlement process": 1,
+      "rehabilitation": 1,
+      "fundamental rights": 1,
+      "prima-facie": 1,
+      "occupation": 1,
+      "illegal possession": 1,
+      "adverse possession": 1,
+      "municipal services": 1,
+      "convict": 1,
+      "bail": 1,
+      "compensation": 1,
+      "High Court": 1
+    }
+  },
+  "common_characteristics": {},
+  "summary_statistics": {
+    "avg_word_count": 573.4,
+    "min_word_count": 487,
+    "max_word_count": 754,
+    "std_word_count": 95.06124341707297
+  }
+}

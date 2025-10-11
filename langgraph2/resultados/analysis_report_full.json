@@ -1,0 +1,42 @@
+{
+  "total_summaries": 1200,
+  "successful_analyses": 1196,
+  "common_sections": {
+    "Case Information": 1187,
+    "Procedural History": 1160,
+    "Facts": 1155,
+    "Legal Issues": 1154,
+    "Arguments": 1138,
+    "Decision/Outcome": 1123,
+    "Orders/Relief": 1020,
+    "Reasoning": 988,
+    "Citations": 825,
+    "Representation": 11
+  },
+  "common_patterns": {
+    "legal_terminology": {
+      "bail": 95,
+      "Indian Penal Code": 90,
+      "prima facie": 89,
+      "petition": 62,
+      "prosecution": 60,
+      "FIR": 59,
+      "plea": 58,
+      "jurisdiction": 53,
+      "first information report (FIR)": 48,
+      "accused": 47,
+      "evidence": 46,
+      "complaint": 46,
+      "First Information Report (FIR)": 45,
+      "anticipatory bail": 44,
+      "quashed": 42
+    }
+  },
+  "common_characteristics": {},
+  "summary_statistics": {
+    "avg_word_count": 590.2909698996656,
+    "min_word_count": 22,
+    "max_word_count": 1792,
+    "std_word_count": 227.13341360821434
+  }
+}
