@@ -1,0 +1,559 @@
+{
+  "metadata": {
+    "total_summaries_analyzed": 1187,
+    "total_orders_analyzed": 1187,
+    "order_confidence": "52.6%",
+    "analysis_scope": "ALL_SUMMARIES",
+    "generation_method": "comprehensive_empirical_analysis"
+  },
+  "empirical_section_analysis": {
+    "most_common_order": [
+      "Case Information",
+      "Procedural History",
+      "Facts",
+      "Legal Issues",
+      "Arguments",
+      "Decision/Outcome",
+      "Reasoning",
+      "Orders/Relief",
+      "Citations"
+    ],
+    "order_frequency": 624,
+    "order_confidence": 52.6,
+    "all_order_patterns": {
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Reasoning', 'Orders/Relief', 'Citations')": 624,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Reasoning', 'Orders/Relief')": 129,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Orders/Relief', 'Citations')": 51,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Reasoning')": 42,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Orders/Relief')": 37,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Reasoning', 'Decision/Outcome', 'Orders/Relief', 'Citations')": 30,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Reasoning', 'Citations')": 28,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome')": 23,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Reasoning', 'Decision/Outcome', 'Orders/Relief')": 9,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Orders/Relief', 'Reasoning', 'Citations')": 9,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Citations')": 9,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Reasoning', 'Decision/Outcome')": 5,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Reasoning', 'Decision/Outcome', 'Citations')": 5,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Reasoning', 'Orders/Relief', 'Citations')": 5,
+      "('Case Information', 'Facts', 'Procedural History', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Reasoning', 'Orders/Relief', 'Citations')": 4,
+      "('Case Information', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Reasoning', 'Orders/Relief')": 4,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Decision/Outcome', 'Orders/Relief', 'Reasoning')": 4,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Reasoning')": 4,
+      "('Case Information', 'Facts', 'Legal Issues', 'Arguments', 'Reasoning', 'Decision/Outcome', 'Orders/Relief', 'Citations')": 4,
+      "('Case Information', 'Procedural History', 'Facts', 'Legal Issues', 'Arguments', 'Orders/Relief')": 3
+    },
+    "section_position_analysis": {
+      "Case Information": {
+        "avg_position": 0.0033755274261603376,
+        "min_position": 0,
+        "max_position": 1,
+        "count": 1185,
+        "frequency_percentage": 99.83150800336983
+      },
+      "Judges Recommended": {
+        "avg_position": 1.0,
+        "min_position": 1,
+        "max_position": 1,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Court Order": {
+        "avg_position": 2.0,
+        "min_position": 2,
+        "max_position": 2,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Outcome": {
+        "avg_position": 2.5,
+        "min_position": 1,
+        "max_position": 4,
+        "count": 2,
+        "frequency_percentage": 0.16849199663016007
+      },
+      "Background Information": {
+        "avg_position": 3.0,
+        "min_position": 3,
+        "max_position": 3,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Hearing Details": {
+        "avg_position": 3.0,
+        "min_position": 3,
+        "max_position": 3,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Background": {
+        "avg_position": 4.0,
+        "min_position": 4,
+        "max_position": 4,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Professional History": {
+        "avg_position": 4.0,
+        "min_position": 4,
+        "max_position": 4,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Physical Appearance Order": {
+        "avg_position": 4.0,
+        "min_position": 4,
+        "max_position": 4,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Additional Information": {
+        "avg_position": 4.666666666666667,
+        "min_position": 3,
+        "max_position": 6,
+        "count": 3,
+        "frequency_percentage": 0.2527379949452401
+      },
+      "Procedural Changes": {
+        "avg_position": 5.0,
+        "min_position": 5,
+        "max_position": 5,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Retirement Information": {
+        "avg_position": 5.0,
+        "min_position": 5,
+        "max_position": 5,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Duties of Adolescent Females": {
+        "avg_position": 5.0,
+        "min_position": 5,
+        "max_position": 5,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Background of the Case": {
+        "avg_position": 5.0,
+        "min_position": 5,
+        "max_position": 5,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Current Status": {
+        "avg_position": 6.0,
+        "min_position": 5,
+        "max_position": 7,
+        "count": 2,
+        "frequency_percentage": 0.16849199663016007
+      },
+      "Previous Regime": {
+        "avg_position": 6.0,
+        "min_position": 6,
+        "max_position": 6,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Duties for Adolescent Males": {
+        "avg_position": 6.0,
+        "min_position": 6,
+        "max_position": 6,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Eligibility Criteria": {
+        "avg_position": 6.0,
+        "min_position": 6,
+        "max_position": 6,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Consultation": {
+        "avg_position": 7.0,
+        "min_position": 7,
+        "max_position": 7,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Sex Education, Parental Guidance": {
+        "avg_position": 7.0,
+        "min_position": 7,
+        "max_position": 7,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Comparative Data": {
+        "avg_position": 7.0,
+        "min_position": 7,
+        "max_position": 7,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Age Limit": {
+        "avg_position": 7.0,
+        "min_position": 7,
+        "max_position": 7,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Procedural History": {
+        "avg_position": 7.86359687228497,
+        "min_position": 0,
+        "max_position": 1390,
+        "count": 1151,
+        "frequency_percentage": 96.96714406065712
+      },
+      "Final Notes": {
+        "avg_position": 8.0,
+        "min_position": 8,
+        "max_position": 8,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Contrasting Decisions": {
+        "avg_position": 8.0,
+        "min_position": 8,
+        "max_position": 8,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Further Proceedings": {
+        "avg_position": 8.0,
+        "min_position": 8,
+        "max_position": 8,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Opposition Arguments": {
+        "avg_position": 8.0,
+        "min_position": 8,
+        "max_position": 8,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Advocates": {
+        "avg_position": 8.0,
+        "min_position": 8,
+        "max_position": 8,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Exceptional Cases": {
+        "avg_position": 8.0,
+        "min_position": 8,
+        "max_position": 8,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Representation": {
+        "avg_position": 8.636363636363637,
+        "min_position": 6,
+        "max_position": 13,
+        "count": 11,
+        "frequency_percentage": 0.9267059814658803
+      },
+      "Next Steps": {
+        "avg_position": 9.0,
+        "min_position": 8,
+        "max_position": 10,
+        "count": 2,
+        "frequency_percentage": 0.16849199663016007
+      },
+      "Further Details": {
+        "avg_position": 9.0,
+        "min_position": 9,
+        "max_position": 9,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Facts": {
+        "avg_position": 9.267593397046047,
+        "min_position": 0,
+        "max_position": 1395,
+        "count": 1151,
+        "frequency_percentage": 96.96714406065712
+      },
+      "Compliance Direction": {
+        "avg_position": 10.0,
+        "min_position": 10,
+        "max_position": 10,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Legal Issues": {
+        "avg_position": 12.277632724107919,
+        "min_position": 0,
+        "max_position": 1387,
+        "count": 1149,
+        "frequency_percentage": 96.79865206402695
+      },
+      "Decision/Outcome": {
+        "avg_position": 14.812724014336917,
+        "min_position": 0,
+        "max_position": 530,
+        "count": 1116,
+        "frequency_percentage": 94.01853411962932
+      },
+      "Arguments": {
+        "avg_position": 15.140335392762577,
+        "min_position": 0,
+        "max_position": 1438,
+        "count": 1133,
+        "frequency_percentage": 95.45071609098568
+      },
+      "Dissenting Opinion": {
+        "avg_position": 16.0,
+        "min_position": 16,
+        "max_position": 16,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      },
+      "Reasoning": {
+        "avg_position": 16.001017293997965,
+        "min_position": 0,
+        "max_position": 1102,
+        "count": 983,
+        "frequency_percentage": 82.81381634372367
+      },
+      "Parties": {
+        "avg_position": 16.22222222222222,
+        "min_position": 0,
+        "max_position": 139,
+        "count": 9,
+        "frequency_percentage": 0.7582139848357203
+      },
+      "Citations": {
+        "avg_position": 16.878048780487806,
+        "min_position": 0,
+        "max_position": 1413,
+        "count": 820,
+        "frequency_percentage": 69.08171861836563
+      },
+      "Orders/Relief": {
+        "avg_position": 17.43688362919132,
+        "min_position": 0,
+        "max_position": 680,
+        "count": 1014,
+        "frequency_percentage": 85.42544229149115
+      },
+      "Next Hearing": {
+        "avg_position": 18.5,
+        "min_position": 7,
+        "max_position": 42,
+        "count": 8,
+        "frequency_percentage": 0.6739679865206403
+      },
+      "Guidelines": {
+        "avg_position": 27.0,
+        "min_position": 27,
+        "max_position": 27,
+        "count": 1,
+        "frequency_percentage": 0.08424599831508003
+      }
+    }
+  },
+  "comprehensive_taxonomy": {
+    "section_classification": {
+      "primary_sections": [
+        "Case Information",
+        "Procedural History",
+        "Facts",
+        "Legal Issues",
+        "Decision/Outcome",
+        "Arguments",
+        "Reasoning",
+        "Orders/Relief"
+      ],
+      "secondary_sections": [
+        "Citations"
+      ],
+      "tertiary_sections": [
+        "Judges Recommended",
+        "Court Order",
+        "Outcome",
+        "Background Information",
+        "Hearing Details",
+        "Background",
+        "Professional History",
+        "Physical Appearance Order",
+        "Additional Information",
+        "Procedural Changes",
+        "Retirement Information",
+        "Duties of Adolescent Females",
+        "Background of the Case",
+        "Current Status",
+        "Previous Regime",
+        "Duties for Adolescent Males",
+        "Eligibility Criteria",
+        "Consultation",
+        "Sex Education, Parental Guidance",
+        "Comparative Data",
+        "Age Limit",
+        "Final Notes",
+        "Contrasting Decisions",
+        "Further Proceedings",
+        "Opposition Arguments",
+        "Advocates",
+        "Exceptional Cases",
+        "Representation",
+        "Next Steps",
+        "Further Details",
+        "Compliance Direction",
+        "Dissenting Opinion",
+        "Parties",
+        "Next Hearing",
+        "Guidelines"
+      ]
+    },
+    "typical_structure": {
+      "empirical_order": [
+        "Case Information",
+        "Judges Recommended",
+        "Court Order",
+        "Outcome",
+        "Background Information",
+        "Hearing Details",
+        "Background",
+        "Professional History",
+        "Physical Appearance Order",
+        "Additional Information",
+        "Procedural Changes",
+        "Retirement Information",
+        "Duties of Adolescent Females",
+        "Background of the Case",
+        "Current Status",
+        "Previous Regime",
+        "Duties for Adolescent Males",
+        "Eligibility Criteria",
+        "Consultation",
+        "Sex Education, Parental Guidance",
+        "Comparative Data",
+        "Age Limit",
+        "Procedural History",
+        "Final Notes",
+        "Contrasting Decisions",
+        "Further Proceedings",
+        "Opposition Arguments",
+        "Advocates",
+        "Exceptional Cases",
+        "Representation",
+        "Next Steps",
+        "Further Details",
+        "Facts",
+        "Compliance Direction",
+        "Legal Issues",
+        "Decision/Outcome",
+        "Arguments",
+        "Dissenting Opinion",
+        "Reasoning",
+        "Parties",
+        "Citations",
+        "Orders/Relief",
+        "Next Hearing",
+        "Guidelines"
+      ],
+      "section_order": "Case Information → Judges Recommended → Court Order → Outcome → Background Information → Hearing Details → Background → Professional History → Physical Appearance Order → Additional Information → Procedural Changes → Retirement Information → Duties of Adolescent Females → Background of the Case → Current Status → Previous Regime → Duties for Adolescent Males → Eligibility Criteria → Consultation → Sex Education, Parental Guidance → Comparative Data → Age Limit → Procedural History → Final Notes → Contrasting Decisions → Further Proceedings → Opposition Arguments → Advocates → Exceptional Cases → Representation → Next Steps → Further Details → Facts → Compliance Direction → Legal Issues → Decision/Outcome → Arguments → Dissenting Opinion → Reasoning → Parties → Citations → Orders/Relief → Next Hearing → Guidelines",
+      "section_relationships": "Based on comprehensive analysis of 1187 summaries with 52.6% following the most common pattern"
+    },
+    "linguistic_patterns": {
+      "legal_terminology": {
+        "bail": 95,
+        "Indian Penal Code": 90,
+        "prima facie": 89,
+        "petition": 62,
+        "prosecution": 60,
+        "FIR": 59,
+        "plea": 58,
+        "jurisdiction": 53,
+        "first information report (FIR)": 48,
+        "accused": 47,
+        "evidence": 46,
+        "complaint": 46,
+        "First Information Report (FIR)": 45,
+        "anticipatory bail": 44,
+        "quashed": 42,
+        "writ petition": 41,
+        "chargesheet": 41,
+        "conviction": 41,
+        "affidavit": 39,
+        "respondent": 38,
+        "compensation": 36,
+        "Supreme Court": 36,
+        "investigation": 35,
+        "fundamental right": 34,
+        "suo motu": 32,
+        "allegations": 32,
+        "judgment": 31,
+        "interim order": 30,
+        "public interest litigation": 30,
+        "criminal conspiracy": 28,
+        "criminal intimidation": 28,
+        "fundamental rights": 27,
+        "acquitted": 27,
+        "petitioners": 27,
+        "cruelty": 27,
+        "Indian Penal Code (IPC)": 26,
+        "petitioner": 26,
+        "Code of Criminal Procedure": 26,
+        "appellant": 25,
+        "notification": 25,
+        "High Court": 24,
+        "complainant": 24,
+        "judicial custody": 23,
+        "rape": 22,
+        "natural justice": 21,
+        "appeal": 20,
+        "Protection of Children from Sexual Offences Act": 20,
+        "interim relief": 19,
+        "interim bail": 19,
+        "arbitrary": 19
+      },
+      "total_legal_terms": 10533,
+      "unique_legal_terms": 5175
+    },
+    "characteristics": {
+      "length_statistics": {
+        "avg": 590.2909698996656,
+        "min": 22,
+        "max": 1792,
+        "std": 227.13341360821434,
+        "count": 1196
+      },
+      "sentence_statistics": {
+        "avg": 25.090301003344482,
+        "min": 1,
+        "max": 69,
+        "std": 10.508487073708247,
+        "count": 1196
+      },
+      "complexity_distribution": {
+        "medium": 1124,
+        "high": 63,
+        "low": 9
+      },
+      "legal_domain_distribution": {
+        "Criminal Law": 380,
+        "Family Law": 82,
+        "Administrative Law": 77,
+        "Constitutional Law": 48,
+        "Judicial Appointments": 25,
+        "Education Law": 24,
+        "Intellectual Property Law": 20,
+        "Election Law": 17,
+        "Contempt of Court": 17,
+        "Defamation Law": 15,
+        "Environmental Law": 13,
+        "Employment Law": 11,
+        "Public Health Law": 11,
+        "Civil Procedure": 11,
+        "Judicial Administration": 8,
+        "Consumer Protection Law": 8,
+        "Public Interest Litigation": 7,
+        "Copyright Law": 7,
+        "Property Law": 7,
+        "Criminal Law / Money Laundering": 6
+      }
+    }
+  }
+}
