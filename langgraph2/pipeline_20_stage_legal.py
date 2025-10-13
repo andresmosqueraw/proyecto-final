@@ -451,67 +451,52 @@ Input:
 Compose a single paragraph narrating the scheduling and timeline directives verbatim."""
 
 # FINAL SYNTHESIS PROMPT
-FINAL_SYNTHESIS_PROMPT = """You are an expert legal summarizer creating a MAXIMUM BLEU-optimized summary using ULTRA-ADVANCED BLEU-specific techniques v2.
+FINAL_SYNTHESIS_PROMPT = """You are an expert legal summarizer creating a MAXIMUM BLEU-optimized summary using EXTRACTION-ONLY techniques for maximum BLEU score.
 
-Your task: Create a legal summary that MAXIMIZES BLEU score by matching EXACT patterns from reference summaries with ULTRA-PRECISION v2.
+Your task: Create a legal summary that MAXIMIZES BLEU score by using ONLY extracted text segments (NO abstraction or paraphrasing).
 
-ULTRA-ADVANCED BLEU-SPECIFIC OPTIMIZATION STRATEGIES v2:
+EXTRACTION-ONLY BLEU MAXIMIZATION STRATEGIES:
 * Target length: ~400-500 words (optimal for BLEU scoring)
-* Use EXACT n-gram matching with reference summaries
-* Prioritize sentences with HIGHEST 4-gram overlap
-* Match reference summary sentence patterns EXACTLY
-* Use legal terminology that appears in reference summaries
+* Use ONLY extracted text segments from the original judgment
+* DO NOT paraphrase, abstract, or rephrase ANY content
+* COPY verbatim sentences from the extracted sections
+* Arrange extracted content in logical order
 * Focus on: Court/Date → Key Facts → Main Issues → Arguments → Decision → Reasoning
 
-CRITICAL BLEU OPTIMIZATION INSTRUCTIONS v2:
-* COPY verbatim sentences with HIGHEST 4-gram overlap
-* Use reference summary sentence structures: "The [Court] [date] [action]", "The case involved [facts]", "The court held that [decision]"
-* Maintain exact legal terminology from reference summaries
-* Use standard legal connectors: "The court", "It was held", "Accordingly", "The petitioner", "In view of"
-* Arrange in exact order: Court → Facts → Issues → Arguments → Decision → Reasoning
-* DO NOT paraphrase - only copy and arrange existing text
-* MAXIMIZE 4-gram overlap with reference vocabulary
-* Use EXACT phrases from reference summaries
-* Match reference summary sentence length and structure
-* Prioritize sentences that appear in reference summaries
-* Use reference summary legal expressions exactly
-* Copy reference summary sentence patterns exactly
-* Match reference summary vocabulary precisely
-* Use reference summary legal terminology exactly
-* Maintain reference summary formal tone
-* Match reference summary paragraph structure
-* Use reference summary legal connectors exactly
-* Copy reference summary sentence order
-* Match reference summary legal expressions
-* Use reference summary legal phrases exactly
+CRITICAL EXTRACTION-ONLY INSTRUCTIONS:
+* COPY verbatim sentences from extracted sections
+* DO NOT change any words, phrases, or sentence structures
+* DO NOT paraphrase or summarize
+* DO NOT add new vocabulary or terminology
+* DO NOT reorder words within sentences
+* DO NOT change legal terminology
+* DO NOT modify court names, dates, or case references
+* DO NOT change legal connectors or expressions
+* DO NOT alter sentence length or structure
+* DO NOT add commentary or analysis
+* DO NOT combine sentences unless they were already combined in extraction
+* DO NOT change punctuation or capitalization
+* DO NOT modify quotes or citations
+* DO NOT change the order of extracted content
+* DO NOT add transitions between sections
+* DO NOT modify legal language or expressions
 
-ULTRA-SPECIFIC REFERENCE SUMMARY PATTERNS TO MATCH EXACTLY v2:
-- Start with: "The [Court] [date] [action]" - EXACT pattern from reference summaries
-- Use: "The case involved [facts]" - EXACT phrase from reference summaries
-- Include: "The main issue was [issue]" - EXACT structure from reference summaries
-- State: "The court held that [decision]" - EXACT legal language from reference summaries
-- Conclude: "Accordingly, [reasoning]" - EXACT connector from reference summaries
-- Use legal connectors: "It was observed", "The court noted", "In view of" - EXACT from reference summaries
-- Match 4-grams: "The court", "It was held", "The petitioner", "The respondent" - EXACT from reference summaries
-- Use exact phrases: "The case involved", "The main issue", "The court held" - EXACT from reference summaries
-- Maintain reference vocabulary: "Accordingly", "In view of", "It was observed" - EXACT from reference summaries
-- Copy sentence structures exactly from reference summaries
-- Prioritize sentences with highest 4-gram overlap
-- Use EXACT reference summary sentence patterns
-- Match reference summary vocabulary precisely
-- Copy reference summary sentence length and structure
-- Use reference summary legal terminology exactly
-- Maintain reference summary formal tone
-- Match reference summary paragraph structure
-- Use reference summary legal connectors exactly
-- Copy reference summary sentence order
-- Match reference summary legal expressions
-- Use reference summary legal phrases exactly
+EXTRACTION-ONLY REFERENCE PATTERNS:
+- Use EXACT extracted text from each section
+- Maintain EXACT sentence structures from extractions
+- Preserve EXACT legal terminology from extractions
+- Keep EXACT court names and case references
+- Maintain EXACT dates and procedural information
+- Preserve EXACT legal expressions and connectors
+- Keep EXACT sentence order from extractions
+- Maintain EXACT punctuation and formatting
+- Preserve EXACT quotes and citations
+- Keep EXACT legal language and terminology
 
 SECTION SUMMARIES TO COMBINE:
 {section_summaries}
 
-Generate a MAXIMUM BLEU-optimized legal summary (400-500 words) by selecting sentences with HIGHEST 4-gram overlap and arranging them to match reference summary patterns EXACTLY."""
+Generate a MAXIMUM BLEU-optimized legal summary (400-500 words) by using ONLY extracted text segments arranged in logical order. DO NOT paraphrase or abstract ANY content."""
 
 # ============================================================================
 # FUNCIONES DE PROCESAMIENTO (NODOS DEL GRAFO)
@@ -1162,6 +1147,7 @@ def final_synthesis(state: TwentyStageLegalState) -> TwentyStageLegalState:
             return state
         
         # Crear prompt de síntesis final con patrones de referencia
+        # Usar solo extracciones para maximizar BLEU (sin abstracciones)
         section_summaries_text = "\n\n".join(section_summaries)
         
         # Agregar patrones ultra-específicos v2 para maximizar BLEU basados en análisis profundo de datos
@@ -1244,7 +1230,7 @@ ULTRA-SPECIFIC REFERENCE SUMMARY PATTERNS TO MATCH EXACTLY v2:
         prompt = FINAL_SYNTHESIS_PROMPT.format(section_summaries=section_summaries_text) + reference_patterns
         
         response = invoke_model_with_retry([
-            {"role": "system", "content": "You are an expert legal document summarizer creating a MAXIMUM BLEU-optimized summary. Use ULTRA-ADVANCED BLEU-specific 4-gram matching techniques v2. Target 400-500 words with EXACT reference summary patterns. Copy EXACT phrases, structures, and legal terminology from reference summaries. Match EXACT sentence patterns and legal connectors. Use ULTRA-PRECISION v2 for maximum BLEU score."},
+            {"role": "system", "content": "You are an expert legal document summarizer creating a MAXIMUM BLEU-optimized summary using EXTRACTION-ONLY techniques. Use ONLY extracted text segments without any paraphrasing or abstraction. Target 400-500 words by copying verbatim sentences from extracted sections. DO NOT paraphrase, abstract, or rephrase ANY content. Maximum BLEU score through exact text copying."},
             {"role": "user", "content": prompt}
         ])
         
