@@ -1,0 +1,2 @@
+{"ID": "id_10", "PredictedDomain": "Administrative Law", "rouge1_f": 0.521434820647419, "rouge2_f": 0.25241016652059595, "rougeL_f": 0.21172353455818024, "bleu": 0.12359436594479453}
+{"ID": "id_1000", "PredictedDomain": "Criminal Law", "rouge1_f": 0.43788437884378845, "rouge2_f": 0.22688039457459927, "rougeL_f": 0.22140221402214022, "bleu": 0.07664208478861521}
