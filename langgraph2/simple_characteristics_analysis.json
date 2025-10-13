@@ -1,0 +1,29 @@
+{
+  "section_types": {
+    "legal": 22,
+    "factual": 19,
+    "outcome": 8,
+    "procedural": 7,
+    "relief": 4
+  },
+  "section_names": {
+    "Case Information": 7,
+    "Procedural History": 7,
+    "Facts": 7,
+    "Legal Issues": 7,
+    "Arguments": 7,
+    "Decision/Outcome": 7,
+    "Reasoning": 6,
+    "Orders/Relief": 6,
+    "Citations": 6
+  },
+  "legal_phrases": {
+    "High Court": 11,
+    "represented": 1,
+    "Supreme Court": 1,
+    "The Court observed that": 1,
+    "The Court held that": 1,
+    "A bench of Justices": 1,
+    "Senior Advocate": 1
+  }
+}

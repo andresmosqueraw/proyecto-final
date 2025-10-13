@@ -1436,101 +1436,144 @@ def evaluate_multiple_summaries(generated_summaries: List[str], reference_summar
 # ============================================================================
 
 if __name__ == "__main__":
-    # Ejecutar pipeline sobre dataset de entrenamiento (solo 5 casos para evaluación)
-    train_path = '../datasets/train/train_judg.jsonl'
-    train_ref_path = '../datasets/train/train_ref_summ.jsonl'
-    output_path = 'resultados/answer_20_stage_train_evaluation.jsonl'
-    
-    # Cargar solo 5 casos para evaluación
-    print("🧪 Loading 5 test cases from training data for evaluation...")
-    all_cases = load_legal_data(train_path)
-    test_cases = all_cases[:2]  # Solo los primeros 5
-    
-    # Cargar resúmenes de referencia
-    print("📚 Loading reference summaries...")
-    ref_cases = load_legal_data(train_ref_path)
-    ref_dict = {case.get("ID", ""): case.get("Summary", "") for case in ref_cases}
-    
-    print(f"📊 Testing with {len(test_cases)} cases")
-    
-    # Crear el grafo
-    app = create_twenty_stage_pipeline_graph()
-    print("✅ 20-stage pipeline graph created successfully")
-    
-    # Procesar casos de prueba
-    results = []
-    failed_cases = []
-    evaluation_results = []
-    
-    for i, case in enumerate(test_cases):
-        print(f"\n📋 Processing case {i+1}/{len(test_cases)}: {case.get('ID', 'unknown')}")
-        
-        result = process_single_case(case, app)
-        results.append(result)
-        
-        if result["CurrentStage"] in ["error", "fallback_applied"]:
-            failed_cases.append(result["ID"])
-        
-        print(f"   Status: {result['CurrentStage']}")
-        if result["Error"]:
-            print(f"   Error: {result['Error']}")
-        
-        # Evaluar si hay resumen de referencia disponible
-        case_id = case.get("ID", "")
-        if case_id in ref_dict and result["Summary"] != "Failed to generate summary":
-            ref_summary = ref_dict[case_id]
-            eval_result = evaluate_summary(result["Summary"], ref_summary)
-            evaluation_results.append(eval_result)
-            print(f"   ROUGE-2: {eval_result['rouge2_f']:.3f}, ROUGE-L: {eval_result['rougeL_f']:.3f}, BLEU: {eval_result['bleu']:.3f}")
-    
-    # Calcular métricas promedio
-    if evaluation_results:
-        avg_results, _ = evaluate_multiple_summaries(
-            [r["Summary"] for r in results if r["Summary"] != "Failed to generate summary"],
-            [ref_dict.get(case.get("ID", ""), "") for case in test_cases if case.get("ID", "") in ref_dict]
-        )
-        
-        print(f"\n📊 EVALUATION METRICS:")
-        print(f"   • ROUGE-2: {avg_results['rouge2_f_mean']:.3f} ± {avg_results['rouge2_f_std']:.3f}")
-        print(f"   • ROUGE-L: {avg_results['rougeL_f_mean']:.3f} ± {avg_results['rougeL_f_std']:.3f}")
-        print(f"   • BLEU: {avg_results['bleu_mean']:.3f} ± {avg_results['bleu_std']:.3f}")
-        
-        print(f"\n🎯 AVERAGE SCORES (SUMMARY):")
-        print(f"   • Average ROUGE-2: {avg_results['rouge2_f_mean']:.3f}")
-        print(f"   • Average ROUGE-L: {avg_results['rougeL_f_mean']:.3f}")
-        print(f"   • Average BLEU: {avg_results['bleu_mean']:.3f}")
-        
-        # Calcular promedio final
-        final_average = (avg_results['rouge2_f_mean'] + avg_results['rougeL_f_mean'] + avg_results['bleu_mean']) / 3
-        print(f"\n🏆 FINAL AVERAGE SCORE:")
-        print(f"   • Final Average: {final_average:.3f}")
-    
-    # Guardar resultados
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
-        for result in results:
-            json.dump({"ID": result["ID"], "Summary": result["Summary"]}, f, ensure_ascii=False)
-            f.write("\n")
-    
-    print(f"\n✅ Results saved to {output_path}")
-    print(f"📊 Summary: {len(results)} total, {len(failed_cases)} failed")
-    
-    print("\n🎉 20-Stage LangGraph Legal Pipeline (Training Evaluation) completed!")
-    print(f"   • Output: {output_path}")
-    print(f"   • Total cases: {len(results)}")
-    print(f"   • Failed cases: {len(failed_cases)}")
-    if failed_cases:
-        print(f"   • Failed IDs: {failed_cases[:5]}{'...' if len(failed_cases) > 5 else ''}")
-    
-    print(f"\n📊 TRAINING EVALUATION RESULTS:")
-    print(f"   • Success Rate: {((len(results) - len(failed_cases)) / len(results) * 100):.1f}%")
-    print(f"   • Features: 20 Sequential Stages, Section-specific Extraction, Comprehensive Synthesis")
-    
-    if evaluation_results:
-        print(f"   • Average ROUGE-2: {avg_results['rouge2_f_mean']:.3f}")
-        print(f"   • Average ROUGE-L: {avg_results['rougeL_f_mean']:.3f}")
-        print(f"   • Average BLEU: {avg_results['bleu_mean']:.3f}")
-        
-        # Calcular y mostrar promedio final
-        final_average = (avg_results['rouge2_f_mean'] + avg_results['rougeL_f_mean'] + avg_results['bleu_mean']) / 3
-        print(f"   • Final Average Score: {final_average:.3f}")
+    import argparse
+
+    parser = argparse.ArgumentParser(description="20-Stage Legal Pipeline - Train eval or Validation generation")
+    parser.add_argument("--mode", choices=["train", "validate"], default="train", help="Execution mode: train (with metrics) or validate (generate answer.jsonl)")
+    parser.add_argument("--limit", type=int, default=0, help="Limit number of rows (0 = all)")
+    parser.add_argument("--output", type=str, default="", help="Custom output path")
+    args = parser.parse_args()
+
+    # Rutas por modo
+    if args.mode == "train":
+        train_path = '../datasets/train/train_judg.jsonl'
+        train_ref_path = '../datasets/train/train_ref_summ.jsonl'
+        default_output = 'resultados/answer_20_stage_train_evaluation.jsonl'
+        output_path = args.output or default_output
+
+        # Cargar casos
+        print("🧪 Loading 5 test cases from training data for evaluation...")
+        all_cases = load_legal_data(train_path)
+        if args.limit and args.limit > 0:
+            test_cases = all_cases[:args.limit]
+        else:
+            # mantener comportamiento anterior (2 por rapidez de pruebas)
+            test_cases = all_cases[:2]
+
+        # Cargar resúmenes de referencia
+        print("📚 Loading reference summaries...")
+        ref_cases = load_legal_data(train_ref_path)
+        ref_dict = {case.get("ID", ""): case.get("Summary", "") for case in ref_cases}
+
+        print(f"📊 Testing with {len(test_cases)} cases")
+
+        # Crear el grafo
+        app = create_twenty_stage_pipeline_graph()
+        print("✅ 20-stage pipeline graph created successfully")
+
+        # Procesar
+        results = []
+        failed_cases = []
+        evaluation_results = []
+
+        for i, case in enumerate(test_cases):
+            print(f"\n📋 Processing case {i+1}/{len(test_cases)}: {case.get('ID', 'unknown')}")
+            result = process_single_case(case, app)
+            results.append(result)
+
+            if result["CurrentStage"] in ["error", "fallback_applied"]:
+                failed_cases.append(result["ID"])
+
+            print(f"   Status: {result['CurrentStage']}")
+            if result["Error"]:
+                print(f"   Error: {result['Error']}")
+
+            # Evaluación
+            case_id = case.get("ID", "")
+            if case_id in ref_dict and result["Summary"] != "Failed to generate summary":
+                ref_summary = ref_dict[case_id]
+                eval_result = evaluate_summary(result["Summary"], ref_summary)
+                evaluation_results.append(eval_result)
+                print(f"   ROUGE-2: {eval_result['rouge2_f']:.3f}, ROUGE-L: {eval_result['rougeL_f']:.3f}, BLEU: {eval_result['bleu']:.3f}")
+
+        # Métricas
+        if evaluation_results:
+            avg_results, _ = evaluate_multiple_summaries(
+                [r["Summary"] for r in results if r["Summary"] != "Failed to generate summary"],
+                [ref_dict.get(case.get("ID", ""), "") for case in test_cases if case.get("ID", "") in ref_dict]
+            )
+
+            print(f"\n📊 EVALUATION METRICS:")
+            print(f"   • ROUGE-2: {avg_results['rouge2_f_mean']:.3f} ± {avg_results['rouge2_f_std']:.3f}")
+            print(f"   • ROUGE-L: {avg_results['rougeL_f_mean']:.3f} ± {avg_results['rougeL_f_std']:.3f}")
+            print(f"   • BLEU: {avg_results['bleu_mean']:.3f} ± {avg_results['bleu_std']:.3f}")
+
+            print(f"\n🎯 AVERAGE SCORES (SUMMARY):")
+            print(f"   • Average ROUGE-2: {avg_results['rouge2_f_mean']:.3f}")
+            print(f"   • Average ROUGE-L: {avg_results['rougeL_f_mean']:.3f}")
+            print(f"   • Average BLEU: {avg_results['bleu_mean']:.3f}")
+
+            final_average = (avg_results['rouge2_f_mean'] + avg_results['rougeL_f_mean'] + avg_results['bleu_mean']) / 3
+            print(f"\n🏆 FINAL AVERAGE SCORE:")
+            print(f"   • Final Average: {final_average:.3f}")
+
+        # Guardar resultados (ID, Summary)
+        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+        with open(output_path, "w", encoding="utf-8") as f:
+            for result in results:
+                json.dump({"ID": result["ID"], "Summary": result["Summary"]}, f, ensure_ascii=False)
+                f.write("\n")
+
+        print(f"\n✅ Results saved to {output_path}")
+        print(f"📊 Summary: {len(results)} total, {len(failed_cases)} failed")
+
+        print("\n🎉 20-Stage LangGraph Legal Pipeline (Training Evaluation) completed!")
+        print(f"   • Output: {output_path}")
+        print(f"   • Total cases: {len(results)}")
+        print(f"   • Failed cases: {len(failed_cases)}")
+        if failed_cases:
+            print(f"   • Failed IDs: {failed_cases[:5]}{'...' if len(failed_cases) > 5 else ''}")
+
+        print(f"\n📊 TRAINING EVALUATION RESULTS:")
+        print(f"   • Success Rate: {((len(results) - len(failed_cases)) / len(results) * 100):.1f}%")
+        print(f"   • Features: 20 Sequential Stages, Section-specific Extraction, Comprehensive Synthesis")
+        if evaluation_results:
+            print(f"   • Average ROUGE-2: {avg_results['rouge2_f_mean']:.3f}")
+            print(f"   • Average ROUGE-L: {avg_results['rougeL_f_mean']:.3f}")
+            print(f"   • Average BLEU: {avg_results['bleu_mean']:.3f}")
+            final_average = (avg_results['rouge2_f_mean'] + avg_results['rougeL_f_mean'] + avg_results['bleu_mean']) / 3
+            print(f"   • Final Average Score: {final_average:.3f}")
+
+    else:  # validate mode
+        val_path = '../datasets/validation/val_judg.jsonl'
+        default_output = 'resultados/envios/answer.jsonl'
+        output_path = args.output or default_output
+
+        print("🧪 Loading validation data...")
+        all_cases = load_legal_data(val_path)
+        if args.limit and args.limit > 0:
+            val_cases = all_cases[:args.limit]
+        else:
+            val_cases = all_cases
+        print(f"📊 Generating summaries for {len(val_cases)} validation cases")
+
+        # Crear el grafo
+        app = create_twenty_stage_pipeline_graph()
+        print("✅ 20-stage pipeline graph created successfully")
+
+        # Procesar y guardar salida incremental
+        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+        results = []
+        failed_cases = []
+        with open(output_path, "w", encoding="utf-8") as f:
+            for i, case in enumerate(val_cases):
+                print(f"\n📋 Processing validation case {i+1}/{len(val_cases)}: {case.get('ID', 'unknown')}")
+                result = process_single_case(case, app)
+                results.append(result)
+                if result["CurrentStage"] in ["error", "fallback_applied"]:
+                    failed_cases.append(result["ID"])
+                json.dump({"ID": result["ID"], "Summary": result["Summary"]}, f, ensure_ascii=False)
+                f.write("\n")
+
+        print(f"\n✅ Validation results saved to {output_path}")
+        print(f"📊 Summary: {len(results)} total, {len(failed_cases)} failed")
