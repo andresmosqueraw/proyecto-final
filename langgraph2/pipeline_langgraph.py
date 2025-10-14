@@ -19,9 +19,9 @@ load_dotenv()
 
 # Configuración Azure OpenAI
 azure_model = AzureChatOpenAI(
-    azure_deployment="csbridge-gpt-4o-mini",
+    azure_deployment="csbridge-gpt-4.1",
     azure_endpoint="https://csbridgeopenai.openai.azure.com/",
-    api_version="2024-02-15-preview",
+    api_version="2024-12-01-preview",
     api_key=os.getenv("AZURE_OPENAI_API_KEY"),
     temperature=0.3, # no se si quitar ya que no estaba en ipynb
     max_tokens=4096 # no se si quitar ya que no estaba en ipynb
@@ -540,28 +540,14 @@ def run_pipeline_on_dataset(dataset_path: str, output_path: str = "resultados/an
 # ============================================================================
 
 if __name__ == "__main__":
-    # Ejecutar pipeline sobre dataset de entrenamiento (solo 5 casos)
-    train_path = '../datasets/train/train_judg.jsonl'
-    train_ref_path = '../datasets/train/train_ref_summ.jsonl'
-    output_path = 'resultados/answer_langgraph_test.jsonl'
+    # Ejecutar pipeline sobre dataset de validación
+    validation_path = '../datasets/validation/val_judg.jsonl'
+    output_path = 'resultados/answer_langgraph_validation.jsonl'
     
-    # Cargar casos aleatorios para prueba
-    print("🧪 Loading 2 random test cases from training data...")
-    all_cases = load_legal_data(train_path)
-    import random
-    test_cases = random.sample(all_cases, 2)  # Seleccionar 2 casos aleatorios
-    
-    # Cargar resúmenes de referencia para evaluación
-    print("📚 Loading reference summaries for evaluation...")
-    try:
-        ref_summaries = load_legal_data(train_ref_path)
-        ref_dict = {ref["ID"]: ref["Summary"] for ref in ref_summaries}
-        print(f"✅ Loaded {len(ref_dict)} reference summaries")
-    except Exception as e:
-        print(f"⚠️ Could not load reference summaries: {e}")
-        ref_dict = {}
-    
-    print(f"📊 Testing with {len(test_cases)} cases")
+    # Cargar todos los casos de validación
+    print("🧪 Loading validation dataset...")
+    all_cases = load_legal_data(validation_path)
+    print(f"📊 Processing {len(all_cases)} validation cases")
     
     # Crear el grafo
     app = create_legal_pipeline_graph()
@@ -570,71 +556,88 @@ if __name__ == "__main__":
     # Visualizar el grafo
     visualize_graph(app)
     
-    # Procesar casos de prueba
+    # Checkpointing: cargar resultados existentes si existen
+    checkpoint_file = output_path.replace('.jsonl', '_checkpoint.json')
+    processed_ids = set()
     results = []
     failed_cases = []
-    evaluation_results = []
     
-    for i, case in enumerate(test_cases):
-        print(f"\n📋 Processing case {i+1}/{len(test_cases)}: {case.get('ID', 'unknown')}")
-        
-        result = process_single_case(case, app)
-        results.append(result)
-        
-        if result["ProcessingStep"] in ["error", "fallback_applied"]:
-            failed_cases.append(result["ID"])
-        
-        print(f"   Status: {result['ProcessingStep']}")
-        if result["Error"]:
-            print(f"   Error: {result['Error']}")
-        
-        # Evaluación ROUGE/BLEU si hay referencia
+    if os.path.exists(checkpoint_file):
+        print(f"🔄 Loading checkpoint from {checkpoint_file}...")
+        try:
+            with open(checkpoint_file, 'r', encoding='utf-8') as f:
+                checkpoint_data = json.load(f)
+                processed_ids = set(checkpoint_data.get('processed_ids', []))
+                results = checkpoint_data.get('results', [])
+                failed_cases = checkpoint_data.get('failed_cases', [])
+            print(f"✅ Checkpoint loaded: {len(processed_ids)} cases already processed")
+        except Exception as e:
+            print(f"⚠️ Could not load checkpoint: {e}")
+            processed_ids = set()
+            results = []
+            failed_cases = []
+    
+    # Procesar casos restantes
+    remaining_cases = [case for case in all_cases if case.get('ID', 'unknown') not in processed_ids]
+    print(f"📊 Processing {len(remaining_cases)} remaining cases (out of {len(all_cases)} total)")
+    
+    for i, case in enumerate(remaining_cases):
         case_id = case.get('ID', 'unknown')
-        if case_id in ref_dict and result["ProcessingStep"] == "abstraction_success":
-            print(f"   📊 Evaluating against reference...")
-            eval_result = evaluate_summary(result["Summary"], ref_dict[case_id])
-            evaluation_results.append({
+        print(f"\n📋 Processing case {i + 1}/{len(remaining_cases)}: {case_id}")
+        
+        try:
+            result = process_single_case(case, app)
+            results.append(result)
+            processed_ids.add(case_id)
+            
+            if result["ProcessingStep"] in ["error", "fallback_applied"]:
+                failed_cases.append(result["ID"])
+            
+            print(f"   Status: {result['ProcessingStep']}")
+            if result["Error"]:
+                print(f"   Error: {result['Error']}")
+                
+        except Exception as e:
+            print(f"   ❌ Critical error processing case {case_id}: {e}")
+            # Crear resultado de fallback para casos con errores críticos
+            fallback_result = {
                 "ID": case_id,
-                "rouge1_f": eval_result["rouge1_f"],
-                "rouge2_f": eval_result["rouge2_f"],
-                "rougeL_f": eval_result["rougeL_f"],
-                "bleu": eval_result["bleu"]
-            })
-            print(f"   📈 ROUGE-L: {eval_result['rougeL_f']:.3f}, BLEU: {eval_result['bleu']:.3f}")
+                "Summary": "Failed to generate summary due to critical error",
+                "ProcessingStep": "critical_error",
+                "Error": str(e),
+                "RetryCount": 0
+            }
+            results.append(fallback_result)
+            processed_ids.add(case_id)
+            failed_cases.append(case_id)
+        
+        # Guardar checkpoint cada 10 casos
+        if (i + 1) % 10 == 0:
+            try:
+                checkpoint_data = {
+                    'processed_ids': list(processed_ids),
+                    'results': results,
+                    'failed_cases': failed_cases
+                }
+                with open(checkpoint_file, 'w', encoding='utf-8') as f:
+                    json.dump(checkpoint_data, f, ensure_ascii=False, indent=2)
+                print(f"   💾 Checkpoint saved: {len(processed_ids)} cases processed")
+            except Exception as e:
+                print(f"   ⚠️ Could not save checkpoint: {e}")
     
-    # Calcular métricas promedio
-    if evaluation_results:
-        print(f"\n📊 EVALUATION RESULTS:")
-        print(f"   • Cases evaluated: {len(evaluation_results)}")
-        
-        avg_rouge1 = np.mean([r["rouge1_f"] for r in evaluation_results])
-        avg_rouge2 = np.mean([r["rouge2_f"] for r in evaluation_results])
-        avg_rougeL = np.mean([r["rougeL_f"] for r in evaluation_results])
-        avg_bleu = np.mean([r["bleu"] for r in evaluation_results])
-        
-        print(f"   • ROUGE-1: {avg_rouge1:.3f}")
-        print(f"   • ROUGE-2: {avg_rouge2:.3f}")
-        print(f"   • ROUGE-L: {avg_rougeL:.3f}")
-        print(f"   • BLEU: {avg_bleu:.3f}")
-        
-        # Calculate final average score (ROUGE-2 + ROUGE-L + BLEU) / 3
-        final_average = (avg_rouge2 + avg_rougeL + avg_bleu) / 3
-        print(f"   • FINAL AVERAGE: {final_average:.3f}")
-        
-        # Guardar resultados de evaluación
-        eval_path = output_path.replace('.jsonl', '_evaluation.jsonl')
-        with open(eval_path, "w", encoding="utf-8") as f:
-            for eval_result in evaluation_results:
-                json.dump(eval_result, f, ensure_ascii=False)
-                f.write("\n")
-        print(f"   • Evaluation results saved to: {eval_path}")
+    # No hay evaluación para dataset de validación
     
-    # Guardar resultados
+    # Guardar resultados finales
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         for result in results:
             json.dump({"ID": result["ID"], "Summary": result["Summary"]}, f, ensure_ascii=False)
             f.write("\n")
+    
+    # Limpiar checkpoint al completar
+    if os.path.exists(checkpoint_file):
+        os.remove(checkpoint_file)
+        print(f"🧹 Checkpoint file cleaned up")
     
     print(f"\n✅ Results saved to {output_path}")
     print(f"📊 Summary: {len(results)} total, {len(failed_cases)} failed")
@@ -644,15 +647,9 @@ if __name__ == "__main__":
     print(f"   • Total cases: {len(results)}")
     print(f"   • Failed cases: {len(failed_cases)}")
     if failed_cases:
-        print(f"   • Failed IDs: {failed_cases[:5]}{'...' if len(failed_cases) > 5 else ''}")
+        print(f"   • Failed IDs: {failed_cases}")
     
-    # Mostrar comparación con pipeline original
-    print(f"\n🔄 COMPARISON WITH ORIGINAL PIPELINE:")
+    # Mostrar estadísticas del pipeline
+    print(f"\n🔄 PIPELINE STATISTICS:")
     print(f"   • LangGraph Success Rate: {((len(results) - len(failed_cases)) / len(results) * 100):.1f}%")
-    if evaluation_results:
-        print(f"   • Average ROUGE-L: {avg_rougeL:.3f}")
-        print(f"   • Average BLEU: {avg_bleu:.3f}")
-        # Calculate and display final average
-        final_average = (avg_rouge2 + avg_rougeL + avg_bleu) / 3
-        print(f"   • FINAL AVERAGE: {final_average:.3f}")
-    print(f"   • Features: Checkpointing, Error Handling, Graph Visualization")
+    print(f"   • Features: Empirical Analysis, Checkpointing, Error Handling, Graph Visualization")
